@@ -38,6 +38,7 @@ rules=(
 	'\.mdc\b	'
 	'CURSOR_AUTOMATION_ID	/scripts/watch-pr/'
 	'prefer_cursor_actions	'
+	'cloud[- _]?(agent|worker|sleeper|base)	'
 	'^name: [A-Z]	'
 	'^(mode|icon|color|reminder): 	'
 )

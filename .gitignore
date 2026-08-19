@@ -1,0 +1,6 @@
+# Upstream clone of github.com/cursor/plugins, kept on disk for diffing during syncs.
+plugins/
+
+node_modules/
+.DS_Store
+*.log

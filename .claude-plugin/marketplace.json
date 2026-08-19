@@ -1,0 +1,25 @@
+{
+	"name": "pstack-claude-code",
+	"displayName": "pstack for Claude Code",
+	"owner": {
+		"name": "onhazrat"
+	},
+	"metadata": {
+		"description": "Claude Code port of Lauren Tan's pstack: rigorous, parallelizable agent workflows."
+	},
+	"plugins": [
+		{
+			"name": "pstack-claude-code",
+			"source": {
+				"type": "relative-path",
+				"path": "./pstack-claude-code"
+			},
+			"description": "if you want to go fast, go deep first. rigorous agent workflows you can parallelize with confidence.",
+			"version": "0.14.1-cc.1",
+			"license": "MIT",
+			"homepage": "https://github.com/onhazrat/pstack-claude-code",
+			"repository": "https://github.com/onhazrat/pstack-claude-code",
+			"keywords": ["pstack", "poteto-mode", "workflow", "principles", "subagents", "unslop"]
+		}
+	]
+}

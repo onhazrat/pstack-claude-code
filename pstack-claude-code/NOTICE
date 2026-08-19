@@ -1,0 +1,22 @@
+pstack-claude-code
+==================
+
+This project is a derivative work of `pstack`, from the Cursor plugin
+marketplace:
+
+    https://github.com/cursor/plugins/tree/main/pstack
+
+Upstream version 0.14.1, commit 60c641e4fad674784b30abcf9f8915dea39df38d.
+Copyright (c) 2026 Lauren Tan. Licensed under the MIT License.
+
+The skills, agents, principles, playbooks, and documentation here originate
+with Lauren Tan. This repository adapts them to run on Claude Code: the plugin
+manifest format, the subagent spawn mechanics, the model roster, the on-disk
+configuration and transcript paths, and the references to editor built-ins have
+all been rewritten for that runtime. Some behavior differs from upstream as a
+result. See README.md for the list.
+
+Not affiliated with, endorsed by, or supported by Cursor, Anysphere, or
+Anthropic.
+
+Port copyright (c) 2026 onhazrat, also under the MIT License.

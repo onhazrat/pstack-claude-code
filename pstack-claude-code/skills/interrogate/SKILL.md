@@ -43,11 +43,10 @@ Launch all reviewers in a single message using the Agent tool. Use the `interrog
 | Reviewer D | `haiku` |
 
 For each reviewer:
-- `subagent_type`: `general-purpose`
+- `subagent_type`: `pstack-reviewer`
 - `model`: the configured `interrogate reviewers` entry, or the table default with no configured line
-- `readonly`: `true`
 
-If a model slug is rejected as unresolvable when you try to spawn the subagent, check the valid slugs in the Agent tool's error message, pick the closest equivalent (prefer the highest-reasoning tier of the same family), spawn with the valid slug, and open a separate PR to update the configured value or default table. Do not block the review on the slug issue. If the configured value is `inherit-parent` or `auto`, omit `model` instead; never treat those aliases as broken slugs or enter this fallback for them.
+The valid models are `opus`, `sonnet`, `haiku`, and `fable`. If a configured value is none of those, spawn on the closest equivalent, note the substitution in the report, and open a separate PR to fix the configured value. Do not block the review on it. If the configured value is `inherit-parent` or `auto`, omit `model` instead; never treat those aliases as broken slugs or enter this fallback for them.
 
 Read `references/reviewer-prompt.md` and fill in the template with:
 1. The stated intent

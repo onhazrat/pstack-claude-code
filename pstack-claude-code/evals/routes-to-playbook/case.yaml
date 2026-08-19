@@ -1,0 +1,5 @@
+name: routes-to-playbook
+description: A bug report entering poteto-mode must open a task list whose first item is the principles read, then copy the Bug fix playbook's steps in verbatim.
+prompt: |
+  /poteto-mode the CLI prints the wrong exit code when the config file is
+  missing. it returns 0 instead of 1. reproduce it first, then fix it.

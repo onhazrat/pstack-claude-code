@@ -1,0 +1,4 @@
+name: panel-fanout
+description: Interrogate must fan out one reviewer per configured model, on distinct Claude Code models, using the read-only reviewer agent.
+prompt: |
+  /interrogate review the change in this repo's most recent commit.

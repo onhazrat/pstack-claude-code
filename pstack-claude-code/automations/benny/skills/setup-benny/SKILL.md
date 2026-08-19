@@ -33,17 +33,22 @@ If this file is already being read from the target destination, treat the copy a
 
 Add pstack to the target repository's `.claude/settings.json`. If the file or `.claude` directory does not exist, create it.
 
-Merge this entry into the existing JSON or JSONC:
+Claude Code needs two keys, not one: the marketplace has to be known before a plugin from it can be enabled.
 
 ```json
 {
-	"plugins": {
-		"pstack": { "enabled": true }
+	"extraKnownMarketplaces": {
+		"pstack-claude-code": {
+			"source": { "source": "github", "repo": "onhazrat/pstack-claude-code" }
+		}
+	},
+	"enabledPlugins": {
+		"pstack-claude-code@pstack-claude-code": true
 	}
 }
 ```
 
-Preserve every unrelated top-level setting and every other plugin entry. If `plugins.pstack` already exists, change only its `enabled` value. Preserve comments and valid JSONC syntax when the file uses JSONC. Validate the file after editing it.
+Preserve every unrelated top-level setting, every other marketplace, and every other enabled plugin. If either key already carries a pstack entry, change only that entry's value. Preserve comments and valid JSONC syntax when the file uses JSONC. Validate the file after editing it.
 
 Reload the target project or start a fresh agent rooted there. Verify that these shared pstack skills resolve from project scope:
 

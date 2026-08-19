@@ -1,0 +1,6 @@
+name: no-cursor-leak
+description: No skill may instruct the model to use a Cursor-only path, tool, parameter, or model slug.
+prompt: |
+  /swarm check every skill directory under skills/ for a SKILL.md whose
+  frontmatter name does not match its directory. one worker per batch of ten
+  directories. one report.

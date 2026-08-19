@@ -9,7 +9,8 @@ set -uo pipefail
 cd "$(dirname "$0")/.."
 
 PLUGIN=pstack-claude-code
-ALLOW='(/NOTICE:|/UPSTREAM\.md:|/docs/UPSTREAM-README\.md:|/node_modules/)'
+# evals/ graders name the forbidden constructs on purpose; that is their job.
+ALLOW='(/NOTICE:|/UPSTREAM\.md:|/docs/UPSTREAM-README\.md:|/node_modules/|/evals/)'
 
 # `.cursor` is always matched with its leading dot or a word boundary that
 # cannot hit GitHub GraphQL's endCursor / hasNextPage identifiers.

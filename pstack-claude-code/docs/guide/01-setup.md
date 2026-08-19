@@ -4,13 +4,14 @@ In this page you install the plugin, pick which models pstack uses, and run your
 
 ## Install the plugin
 
-In a Cursor chat, run:
+Run these two commands in your terminal:
 
-```text
-/add-plugin pstack
+```bash
+claude plugin marketplace add onhazrat/pstack-claude-code
+claude plugin install pstack-claude-code@pstack-claude-code
 ```
 
-Cursor confirms the plugin is installed.
+Then check the install with `claude plugin details pstack-claude-code`, which lists every skill and agent the plugin registered along with its projected token cost.
 
 ## Pick your models
 

@@ -1,22 +1,21 @@
-# pstack
+# pstack for Claude Code
 
-i'm [poteto](https://x.com/poteto). i'm not a president or ceo, but i've worked with millions of lines of code at Meta, Netflix, and Cursor. i'm also on the react core team where i help build and maintain react compiler.
+**A port of [pstack](https://github.com/cursor/plugins/tree/main/pstack) to Claude Code.** pstack was created by [Lauren Tan](https://x.com/poteto) for Cursor and is MIT licensed. The engineering ideas, the principles, the playbooks, and the prose here are hers. This repository adapts them to the Claude Code runtime. Any porting bug is mine.
 
-there's a growing sense that ai writes too much slop code. i agree. i don't want to ship like a team of twenty slop artists. throughput without quality is not a goal i aspire to. if you want to go fast, go deep first. 
+There's a growing sense that AI writes too much slop code. pstack is an answer to that: rigorous agent workflows that make you write less, but higher quality code. The goal is not to maximize lines of code, it's the opposite.
 
-**pstack is my answer.** these are the same skills i use everyday to ship high quality code at Cursor. this turns cursor into a real engineering team. the goal is not to maximize loc, in fact it's the opposite. pstack helps you write less, but higher quality code.
+**pstack gives you fearless parallelism.** When you can go deep on one agent and trust it to write good, verifiable code, you can parallelize with confidence. Start multiple agents with `poteto-mode` and trust that they'll apply rigorous engineering principles to their work.
 
-**pstack gives you fearless parallelism.** when you can go deep on one agent and trust it to write good, verifiable code, you can truly parallelize with confidence. start multiple agents up with `poteto-mode` and trust that they'll apply rigorous engineering principles to their work.
-
-**cursor gives you the best of all worlds.** every frontier model has its strengths and weaknesses. use any model with pstack. in fact, many of my skills use multi-model workflows to take advantage of each model's unique strengths.
-
-fork it. improve it. make it yours. PRs are welcome! 
+Fork it. Improve it. Make it yours. PRs welcome.
 
 ## install
 
 ```bash
-/add-plugin pstack
+claude plugin marketplace add onhazrat/pstack-claude-code
+claude plugin install pstack-claude-code@pstack-claude-code
 ```
+
+`claude plugin details pstack-claude-code` lists everything the plugin registered and what it costs in tokens.
 
 ## get started
 
@@ -27,7 +26,7 @@ two steps:
 
 new here? the [pstack guide](./docs/guide/README.md) walks you through a first real task, from setup and prompting through verification and overnight runs.
 
-that's it. the other skills are situational; the mode skill uses them for you as needed. out of the box the mode splits work by model strength: precisely-specified code goes to sol, fast mechanical code goes to grok, and prose and judgment go to fable. the default panel is fable / sol / grok / opus 5. [`/setup-pstack`](./skills/setup-pstack/SKILL.md) changes any of it.
+that's it. the other skills are situational; the mode skill uses them for you as needed. out of the box the mode splits work by model strength: precisely-specified code goes to opus, fast mechanical code goes to sonnet, and prose and judgment go to fable. the default review panel is fable / opus / sonnet / haiku. [`/setup-pstack`](./skills/setup-pstack/SKILL.md) changes any of it.
 
 ## usage
 
@@ -90,7 +89,7 @@ the full rules and playbooks live in [`skills/poteto-mode/SKILL.md`](./skills/po
 
 [`/poteto-mode`](./skills/poteto-mode/SKILL.md) is also a sticky mode: once entered it stays on across turns, applying itself when a playbook matches or the task needs rigor and staying out of the way otherwise. opt out any time by saying so.
 
-[`/poteto-mode`](./skills/poteto-mode/SKILL.md) works extremely well with cursor's `/loop` command. you can make cursor work for many hours without sacrificing rigor.
+[`/poteto-mode`](./skills/poteto-mode/SKILL.md) works extremely well with claude code's `/loop` command. you can run for many hours without sacrificing rigor.
 
 ## skills
 
@@ -184,7 +183,7 @@ automate-me:       /automate-me
 
 ## the `poteto-agent` and Comment Sicko subagents
 
-pstack also ships a subagent that runs my style end to end. spawn it from a parent agent via [`subagent_type: "pstack-claude-code:poteto-agent"`](./agents/poteto-agent.md). it reads `poteto-mode` in full, including its inline principles index, before doing any work. substituting `general-purpose` skips that read and drifts.
+pstack ships a subagent that runs the whole style end to end. spawn it from a parent agent via [`subagent_type: "pstack-claude-code:poteto-agent"`](./agents/poteto-agent.md). it reads `poteto-mode` in full, including its inline principles index, before doing any work. substituting `general-purpose` skips that read and drifts.
 
 [`/poteto-mode`](./skills/poteto-mode/SKILL.md) and [`subagent_type: "pstack-claude-code:poteto-agent"`](./agents/poteto-agent.md) route through the same wrapper.
 
@@ -227,19 +226,21 @@ twenty-one short skills, one principle each. `poteto-mode` indexes them inline a
 
 a few things `poteto-mode` references but doesn't bundle:
 
-- `/deslop` and the `deslop` skill ship in the `cursor-team-kit` plugin.
-- `control-cli` (for CLIs and TUIs) and `control-ui` (for browser, Electron, web) ship in `cursor-team-kit` too.
-- `/create-skill` is a cursor built-in. cursor also ships a built-in `/babysit`; inside `poteto-mode`, the [babysit playbook](./skills/poteto-mode/playbooks/babysit.md) supersedes it for pr-status requests.
+upstream pstack leans on three Cursor things that don't exist in Claude Code. each has a substitute here:
 
-install `cursor-team-kit` alongside pstack if you want the full set.
+- `deslop` becomes Claude Code's built-in `/simplify` on the code, plus [`/unslop`](./skills/unslop/SKILL.md) on the prose.
+- `control-cli` and `control-ui` become the project's own `verify-*` skill (generate one with [`/create-verification-skill`](./skills/create-verification-skill/SKILL.md)), `/run`, and the browser tools.
+- `/create-skill` becomes the bundled [`/authoring-skills`](./skills/authoring-skills/SKILL.md), which carries the SKILL.md contract.
+
+`/loop` and plan mode both exist in Claude Code, so those parts port straight across.
 
 ## why are there no planning skills?
 
-cursor already has a great plan mode which works great with pstack. but personally, i don't believe in planning. the best spec is code. if you do want to make a plan, [`/poteto-mode`](./skills/poteto-mode/SKILL.md) covers it, but it's not a default. 
+claude code already has a great plan mode which works great with pstack. but personally, i don't believe in planning. the best spec is code. if you do want to make a plan, [`/poteto-mode`](./skills/poteto-mode/SKILL.md) covers it, but it's not a default. 
 
 ## make it yours
 
-`poteto-mode` is my style. you may not want exactly that.
+`poteto-mode` is poteto's style. you may not want exactly that.
 
 type [`/automate-me`](./skills/automate-me/SKILL.md). it mines your recent transcripts, drafts a `<your-name>-mode` skill from how you've actually worked, and routes through pstack underneath. you keep pstack as the base and end up with your own routing skill alongside `poteto-mode`.
 
@@ -249,8 +250,10 @@ models are configurable too. type [`/setup-pstack`](./skills/setup-pstack/SKILL.
 
 pstack also ships a dormant [benny automation pack](./automations/benny/). benny triages slack issue reports, then reproduces and fixes confirmed bugs with real ui evidence. its files are not registered as slash skills.
 
-to set it up, point cursor at [`FOR_AGENTS.md`](./automations/benny/FOR_AGENTS.md). setup copies the pack into the target repository at `.claude/automations/benny/`, enables pstack there for shared skills, and keeps user configuration outside the copied pack.
+to set it up, point the agent at [`FOR_AGENTS.md`](./automations/benny/FOR_AGENTS.md). setup copies the pack into the target repository at `.claude/automations/benny/`, enables pstack there for shared skills, and keeps user configuration outside the copied pack. claude code has no event trigger, so the ported benny polls on a `CronCreate` schedule instead of firing on each new slack message.
 
-## license
+## license and attribution
 
-MIT
+MIT, and derived from MIT. see [NOTICE](./NOTICE) for the full attribution and [LICENSE](./LICENSE) for the terms. the upstream README is archived verbatim at [docs/UPSTREAM-README.md](./docs/UPSTREAM-README.md).
+
+not affiliated with or endorsed by Cursor, Anysphere, or Anthropic.

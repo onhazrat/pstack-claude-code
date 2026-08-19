@@ -330,26 +330,32 @@ function parseComment(value: unknown): T.ReviewComment {
     createdAt: string(object.createdAt, "review comment.createdAt"),
   };
 }
-function isBugbot(comment: T.ReviewComment | null): boolean {
+const REVIEW_BOT_LOGINS = new Set(["cursor", "claude", "claude-code", "github-actions"]);
+const REVIEW_BOT_BODY_TOKENS = [
+  "bugbot",
+  "cursor_automation_id",
+  "claude_run_id",
+  "agentic security review",
+  "security review",
+  "code review",
+  "description start",
+  "severity",
+];
+function isBotReview(comment: T.ReviewComment | null): boolean {
   if (comment === null) return false;
   const author = (comment.authorLogin ?? "").toLowerCase();
   const body = comment.body.toLowerCase();
+  if (author.includes("bugbot") || author.endsWith("[bot]")) return true;
   return (
-    author.includes("bugbot") ||
-    (author === "cursor" &&
-      [
-        "bugbot",
-        "cursor_automation_id",
-        "agentic security review",
-        "description start",
-        "severity",
-      ].some((token) => body.includes(token)))
+    REVIEW_BOT_LOGINS.has(author) &&
+    REVIEW_BOT_BODY_TOKENS.some((token) => body.includes(token))
   );
 }
 function passKey(comment: T.ReviewComment | null): string | null {
   if (comment === null) return null;
   for (const pattern of [
     /RUN_ID:\s*([a-zA-Z0-9_.:-]+)/,
+    /CLAUDE_RUN_ID:\s*([a-zA-Z0-9_.:-]+)/,
     /CURSOR_AUTOMATION_ID:\s*([a-zA-Z0-9_.:-]+)/,
   ]) {
     const match = pattern.exec(comment.body);
@@ -384,7 +390,7 @@ export function parseReviewThreads(value: unknown): readonly T.ReviewThread[] {
   const keys = new Set<string>();
   let keyless = false;
   for (const thread of threads) {
-    if (!isBugbot(thread.firstComment)) continue;
+    if (!isBotReview(thread.firstComment)) continue;
     const key = passKey(thread.firstComment);
     if (key === null) keyless = true;
     else keys.add(key);
@@ -395,8 +401,8 @@ export function parseReviewThreads(value: unknown): readonly T.ReviewThread[] {
     .map(({ id, firstComment }) => ({
       id,
       firstComment,
-      isBugbot: isBugbot(firstComment),
-      bugbotReviewPasses: passes,
+      isBotReview: isBotReview(firstComment),
+      botReviewPasses: passes,
     }));
 }
 export function parsePullRequest(

@@ -8,9 +8,9 @@ disable-model-invocation: true
 
 Benny ships as a dormant automation pack inside pstack. The plugin manifest exposes only pstack's normal skill root; this file and the two operational files are not slash skills.
 
-The human enters setup by pointing Cursor at the pack's `FOR_AGENTS.md`. The bootstrap flow copies the whole pack into the target repository, then reads this file directly at `.claude/automations/benny/skills/setup-benny/SKILL.md`.
+The human enters setup by pointing the agent at the pack's `FOR_AGENTS.md`. The bootstrap flow copies the whole pack into the target repository, then reads this file directly at `.claude/automations/benny/skills/setup-benny/SKILL.md`.
 
-Benny needs external configuration and two live Cursor automations.
+Benny needs external configuration and two live scheduled automations.
 
 Do not create or update an automation until the user explicitly asks. Never put a secret value in plugin files, prompts, or committed configuration.
 
@@ -109,7 +109,7 @@ Ask for or confirm:
 - Polling and effort budgets
 - Model slug for triage, repro, code work, and media review
 
-Use only model slugs shown as available in the user's Cursor model picker or supported model list. Do not guess a slug and do not carry over a private default.
+Use only `opus`, `sonnet`, `haiku`, or `fable`. Do not guess a name and do not carry over a private default.
 
 The source channel, triage identity, repository, tracker adapter, control skill, and feature map must be explicit. Fail setup if any required value stays ambiguous.
 
@@ -133,7 +133,7 @@ The repro automation needs:
 - A pull request action that can open a draft pull request
 - The configured control-adapter skill
 
-Prefer configured Cursor Slack actions for reads and posts. The optional `BENNY_SLACK_BOT_TOKEN` may fill a narrow gap such as editing one operations status message or downloading an attachment. Store the value in a secret manager or environment, not in YAML.
+Prefer a configured Slack MCP server for reads and posts. The optional `BENNY_SLACK_BOT_TOKEN` may fill a narrow gap such as editing one operations status message or downloading an attachment. Store the value in a secret manager or environment, not in YAML.
 
 Do not use undocumented integration endpoints.
 
@@ -243,7 +243,13 @@ Ask the user to update each existing automation directly in its Automations edit
 
 ### Creation boundary
 
-Never call a direct automation backend service or backend automation tool. Never use a browser URL that carries draft fields. Never build or open a Cursor protocol deep link. For new automations, the only finish path is the built-in `automate` skill's reviewed Automations editor handoff.
+Never call a direct automation backend service. Never use a browser URL that carries draft fields.
+
+Claude Code has no event trigger, so Benny polls. `CronCreate` (or the built-in `/schedule` skill) is the only finish path: draft the two routines, show the table, get explicit approval, then create them. Each routine's prompt says to read and follow its committed operational file; never paste that file's contents into the routine.
+
+Polling makes idempotence load-bearing rather than nice to have. The `[benny:bug]`, `[benny:performance]`, and `[benny:other]` thread markers are the dedupe key, not just a verdict format: a tick that finds a marker on a thread has already handled it and must not act again (the **principle-make-operations-idempotent** skill).
+
+`CronList` and `CronDelete` handle updates, so changing a live automation is a delete and a re-create rather than a hand edit.
 
 Do not enable either automation until the thread-safety test passes after the editor save.
 

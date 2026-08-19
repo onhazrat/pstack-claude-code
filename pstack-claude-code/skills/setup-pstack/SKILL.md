@@ -60,7 +60,7 @@ interrogate reviewers: fable, opus, sonnet, haiku
 
 ### 5. Import it into CLAUDE.md
 
-Cursor's rules apply themselves. Claude Code's do not, so the config has to be imported or every skill pays a `Read` to find it.
+Claude Code has no always-applied rule file, so the config has to be imported or every skill pays a `Read` to find it.
 
 Read `~/.claude/CLAUDE.md`. If it already contains a line `@pstack-models.md`, leave it alone. Otherwise append that line on its own, under a `# pstack` heading if the file has headings. Never write the line twice, and never rewrite anything else in that file. If `~/.claude/CLAUDE.md` does not exist, create it containing just the heading and the import.
 

@@ -6,6 +6,20 @@ disable-model-invocation: true
 
 # Poteto mode
 
+## Staying on
+
+Poteto mode is sticky. Once entered it stays on across turns, applying itself when a playbook matches or the task needs rigor, and staying out of the way otherwise.
+
+Arm it on entry, before anything else:
+
+```
+bash "${CLAUDE_PLUGIN_ROOT}/hooks/poteto-sticky.sh" on <session_id>
+```
+
+That writes a per-session sentinel, and a `UserPromptSubmit` hook reads it to re-inject the mode line on later turns. Without the sentinel the hook stays silent, so an installed plugin never nags a user who did not ask for the mode.
+
+When the user opts out, in any phrasing, run the same script with `off` and stop. Opting out is theirs to declare and yours to honor immediately.
+
 ## Non-negotiables
 
 **Start every multi-step task with a todolist whose first item is to read the Principles section below in full.** The principles ground every trigger here. In your reply, name each principle that shaped a decision and the specific choice it changed. A citation with no decision behind it means you skipped its leaf skill; it must trace to a real choice the leaf's rule drove.
